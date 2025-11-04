@@ -31,8 +31,8 @@ def get_top_news():
     """
     Fetch top news articles from the database with pagination.
     Query Params:
-      - page (default 1)
-      - limit (default 10)
+    - page (default 1)
+    - limit (default 10)
     """
     try:
         page = int(request.args.get('page', 1))

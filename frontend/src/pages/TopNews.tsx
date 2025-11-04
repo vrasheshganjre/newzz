@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { useTopNews } from "@/hooks/useTopNews";
 import { useNewsBySentiment } from "@/hooks/useNewsBySentiment";
-import NewsCard from "./NewsCard";
-import SkeletonLoader from "./SkeletonNewsCard";
-import { Button } from "./ui/button";
+import NewsCard from "@/components/NewsCard";
+import SkeletonLoader from "@/components/SkeletonNewsCard";
+import { Button } from "@/components/ui/button";
 
 function TopNews() {
   const [page, setPage] = useState(1);

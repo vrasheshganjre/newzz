@@ -1,26 +1,29 @@
 import { combineReducers, configureStore } from "@reduxjs/toolkit";
-import { persistStore, persistReducer } from "redux-persist";
-import storage from "redux-persist/lib/storage";
 import themeReducer from "./themeSlice";
 import feedbackReducer from "./feedbackSlice";
+import authReducer from "./authSlice";
+import { loadTheme, saveTheme } from "@/utilities/localStorage";
 
 const rootReducer = combineReducers({
   theme: themeReducer,
   feedback: feedbackReducer,
+  auth: authReducer,
 });
 
-const persistedReducer = persistReducer(
-  { key: "root", storage, whitelist: ["theme", "feedback"] },
-  rootReducer
-);
+const preloadedState = {
+  theme: loadTheme(),
+};
 
 export const store = configureStore({
-  reducer: persistedReducer,
+  reducer: rootReducer,
+  preloadedState,
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({ serializableCheck: false }),
 });
 
-export const persistor = persistStore(store);
+store.subscribe(() => {
+  saveTheme(store.getState().theme);
+});
 
 export type RootState = ReturnType<typeof store.getState>;
 export type AppDispatch = typeof store.dispatch;
